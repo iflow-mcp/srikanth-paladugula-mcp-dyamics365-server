@@ -1,10 +1,10 @@
 {
-  "name": "dynamics365",
+  "name": "@iflow-mcp/srikanth-paladugula-mcp-dyamics365-server",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
   "bin": {
-    "dynamics365": "./build/index.js"
+    "iflow-mcp_srikanth-paladugula-mcp-dyamics365-server": "./build/index.js"
   },
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js','755')\""
@@ -12,10 +12,15 @@
   "files": [
     "build"
   ],
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dynamics-365",
+    "microsoft"
+  ],
+  "author": "srikanth-paladugula",
   "license": "ISC",
-  "description": "",
+  "description": "Dynamics 365 MCP Server - Tools to interact with Microsoft Dynamics 365 using Model Context Protocol",
   "dependencies": {
     "@azure/msal-browser": "^4.8.0",
     "@azure/msal-node": "^3.4.0",

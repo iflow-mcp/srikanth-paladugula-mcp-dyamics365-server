@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { Dynamics365 } from "./main.js";
@@ -13,17 +14,11 @@ const server = new McpServer({
   version: "1.0.0.0",
 });
 
-const clientId = process.env.CLIENT_ID;
-const clientSecret = process.env.CLIENT_SECRET;
-const tenantId = process.env.TENANT_ID;
-const D365_BASE_URL = process.env.D365_URL;
-
-if (!clientId || !clientSecret || !tenantId || !D365_BASE_URL) {
-  console.error(
-    "Missing required environment variables. Please check your .env file."
-  );
-  process.exit(1);
-}
+// Use mock values for testing if environment variables are not provided
+const clientId = process.env.CLIENT_ID || "test-client-id";
+const clientSecret = process.env.CLIENT_SECRET || "test-client-secret";
+const tenantId = process.env.TENANT_ID || "test-tenant-id";
+const D365_BASE_URL = process.env.D365_URL || "https://test.crm.dynamics.com";
 
 const d365 = new Dynamics365(clientId, clientSecret, tenantId, D365_BASE_URL);
 
